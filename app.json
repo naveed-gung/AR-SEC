@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "AR-SEC",
+    "slug": "ar-sec",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "arsec",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0f0a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.naveedgung.arsec",
+      "infoPlist": {
+        "NSCameraUsageDescription": "AR-SEC requires camera access for augmented reality security assessments",
+        "NSLocationWhenInUseUsageDescription": "AR-SEC uses location for geofencing and spatial assessment data",
+        "NSLocationAlwaysUsageDescription": "AR-SEC uses background location for geofencing restricted areas",
+        "NSBluetoothAlwaysUsageDescription": "AR-SEC scans for Bluetooth devices during security assessments",
+        "NSBluetoothPeripheralUsageDescription": "AR-SEC interacts with Bluetooth devices for security analysis",
+        "NSLocalNetworkUsageDescription": "AR-SEC scans the local network for device discovery and security assessment"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0f0a"
+      },
+      "package": "dev.naveedgung.arsec",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_WIFI_STATE",
+        "CHANGE_WIFI_STATE",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "AR-SEC requires camera for augmented reality security assessments"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "AR-SEC uses location for geofencing restricted assessment areas"
+        }
+      ],
+      [
+        "@reactvision/react-viro",
+        {
+          "android": {
+            "xRMode": ["AR"]
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
